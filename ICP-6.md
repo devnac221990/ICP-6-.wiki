@@ -68,17 +68,17 @@ print(str(df.shape))
 df.fillna(method ='ffill', inplace = True)
 
 
-# to Standardize data
+* to Standardize data
 scaler = StandardScaler()
 scaled_df = scaler.fit_transform(df)
 
-# to Normalizing the Data
+* to Normalizing the Data
 normalized_df = normalize(scaled_df)
 
-# Converting the numpy array into a pandas DataFrame
+* Converting the numpy array into a pandas DataFrame
 normalized_df = pd.DataFrame(normalized_df)
 
-# Reducing the dimensions of the data
+* Reducing the dimensions of the data
 pca = PCA(n_components=2)
 X_principal = pca.fit_transform(normalized_df)
 X_principal = pd.DataFrame(X_principal)
@@ -102,7 +102,7 @@ for n_cluster in range(2, 8):
         silhouette_score(X_principal, KMeans(n_clusters=n_cluster).fit_predict(X_principal)))
 
 
-# Plotting a bar graph to compare the results
+* Plotting a bar graph to compare the results
 k = [2, 3, 4, 5, 6, 7]
 plt.bar(k, silhouette_scores)
 plt.xlabel('Number of clusters', fontsize=10)
@@ -111,22 +111,22 @@ plt.show()
 kmeans = KMeans(n_clusters=3)
 kmeans.fit(X_principal)
 print(kmeans.fit(X_principal))
-# Visualizing the clustering
+* Visualizing the clustering
 plt.scatter(X_principal['P1'], X_principal['P2'],c = KMeans(n_clusters = 3).fit_predict(X_principal), cmap =plt.cm.winter)
 plt.show()
-# Step size of the mesh. Decrease to increase the quality of the VQ.
+* Step size of the mesh. Decrease to increase the quality of the VQ.
 h = .01
-# point in the mesh [x_min, x_max]x[y_min, y_max].
+* point in the mesh [x_min, x_max]x[y_min, y_max].
 
-# Plot the decision boundary. For that, we will assign a color to each
+* Plot the decision boundary. For that, we will assign a color to each
 x_min, x_max = X_principal['P1'].min() - 1, X_principal['P1'].max() + 1
 y_min, y_max = X_principal['P2'].min() - 1, X_principal['P2'].max() + 1
 xx, yy = np.meshgrid(np.arange(x_min, x_max, h), np.arange(y_min, y_max, h))
-# Obtain labels for each point in mesh. Use last trained model.
+* Obtain labels for each point in mesh. Use last trained model.
 
 Z = kmeans.predict(np.array(list(zip(xx.ravel(), yy.ravel()))))
 
-# Put the result into a color plot
+* Put the result into a color plot
 Z = Z.reshape(xx.shape)
 plt.figure(1)
 plt.clf()
@@ -136,7 +136,7 @@ plt.imshow(Z, interpolation='nearest',
            aspect='auto', origin='lower')
 
 plt.plot(X_principal['P1'], X_principal['P2'], 'k.', markersize=1)
-# Plot the centroids as a red X
+* Plot the centroids as a red X
 centroids = kmeans.cluster_centers_
 plt.scatter(centroids[:, 0], centroids[:, 1],marker='o', s=10, linewidths=3,color='r', zorder=10)
 plt.title('K-means clustering on the credit card dataset (PCA-reduced data)\n'
